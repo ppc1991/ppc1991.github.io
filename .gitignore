@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# 編輯器 / 工具產生的檔案
+.claude
+.vscode/
+.idea/
+
+# 根目錄的形象照備份（網站實際使用的是 images/profile.jpg）
+/profile.jpg
