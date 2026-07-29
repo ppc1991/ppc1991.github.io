@@ -195,29 +195,64 @@
         <a href="https://line.me/ti/p/~elvispan" target="_blank" rel="noopener" class="btn btn-line btn-lg">立即預約專業資產顧問服務</a>
       </div>
       <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <label for="name">姓名</label>
-          <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="name">姓名</label>
+            <input type="text" id="name" name="name" required placeholder="您的姓名">
+          </div>
+          <div class="form-row">
+            <label for="phone">聯絡電話</label>
+            <input type="tel" id="phone" name="phone" required placeholder="方便聯絡的電話">
+          </div>
         </div>
-        <div class="form-row">
-          <label for="phone">聯絡電話</label>
-          <input type="tel" id="phone" name="phone" required placeholder="請輸入聯絡電話">
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="slotDate">希望日期</label>
+            <select id="slotDate" name="slotDate"></select>
+          </div>
+          <div class="form-row">
+            <label for="slotTime">希望時段</label>
+            <select id="slotTime" name="slotTime"></select>
+          </div>
         </div>
+
         <div class="form-row">
-          <label for="topic">諮詢項目</label>
+          <label for="meetType">見面方式</label>
+          <select id="meetType" name="meetType">
+            <option value="電話聯繫">電話聯繫（由我主動致電）</option>
+            <option value="當面洽談">當面洽談（桃園地區，地點另約）</option>
+            <option value="線上視訊">線上視訊（Google Meet 或 LINE）</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="topic">諮詢需求</label>
           <select id="topic" name="topic">
-            <option value="房屋土地資產配置">房屋土地資產配置</option>
+            <option value="資產配置">資產配置</option>
             <option value="稅務諮詢">稅務諮詢</option>
-            <option value="土地買賣專家">土地買賣專家</option>
+            <option value="不動產買賣">不動產買賣</option>
+            <option value="租賃">租賃</option>
             <option value="其他">其他</option>
           </select>
         </div>
+
         <div class="form-row">
-          <label for="message">諮詢內容</label>
-          <textarea id="message" name="message" rows="4" placeholder="請簡述您的需求"></textarea>
+          <label for="urgency">預計何時處理</label>
+          <select id="urgency" name="urgency">
+            <option value="這個月內">這個月內</option>
+            <option value="1 至 3 個月">1 至 3 個月</option>
+            <option value="先了解">先了解，還沒有時間表</option>
+          </select>
         </div>
-        <button type="submit" class="btn btn-primary btn-lg btn-block">立即送出，預約專業資產顧問服務</button>
-        <p class="form-note" id="formNote"></p>
+
+        <div class="form-row">
+          <label for="message">需求說明<span class="label-optional">（選填）</span></label>
+          <textarea id="message" name="message" rows="3" placeholder="例如：想了解青埔重劃區土地行情、繼承房產要怎麼過戶最省稅…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">整理需求並用 LINE 送出</button>
+        <p class="form-note" id="formNote" role="status"></p>
       </form>
     </div>
   </section>
