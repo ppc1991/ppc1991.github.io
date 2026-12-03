@@ -6,5 +6,24 @@
 .vscode/
 .idea/
 
-# 根目錄的形象照備份（網站實際使用的是 images/profile.jpg）
+# AI 助手的規則與掛勾：內含其他系統的資料夾地圖，不公開
+/CLAUDE.md
+/AGENTS.md
+/.codex/
+
+# 根目錄的形象照備份（網站實際使用的是 assets/profile.jpg）
 /profile.jpg
+
+# 私人工具：內含真實合夥財務資料（貸款金額、利率、帳戶），不得進版控
+/partner-ledger.html
+
+# 部署殘留的 index.html 重複副本
+/github-index.html
+/github-index.txt
+
+# 房仲後臺系統：含客戶個資，已於 2026-08-20 搬到 ~/PPC-CRM 獨立成專案。
+# 這一行保留當保險絲 —— 萬一哪天又有 crm/ 出現在這裡，不會誤入公開版控。
+/crm/
+
+# 房產速算工具：已於 2026-08-20 搬到 ~/PPC-calc 獨立成專案。同樣保留當保險絲。
+/calculator.html
