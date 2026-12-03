@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,19 +56,33 @@
   a { color: inherit; }
   .wrap { max-width: 620px; margin: 0 auto; padding: 0 22px; }
 
-  /* ── 開頭：暖白底＋墨黑字（長輩看得清楚）；金色只當 LOGO、照片框、線條 ── */
-  .hero { background: var(--mist); text-align: center; padding: 40px 0 44px; border-bottom: 1px solid var(--rule); }
-  .hero .logo { width: 220px; max-width: 64%; height: auto; display: block; margin: 0 auto 30px; }
-  .hero .photo {
-    width: 148px; height: 148px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 18px;
-    border: 3px solid var(--gold); box-shadow: 0 0 0 6px rgba(163,132,84,.15);
+  /* ── 開頭：跟比房網形象圖同一套（2026-12-04）——暖白底、青埔真實街廓淡入、金色那塊＝配到的地、去背人像不加框 ── */
+  .hero { position: relative; overflow: hidden; background: var(--mist); border-bottom: 1px solid var(--rule); }
+  .hero .map { position: absolute; pointer-events: none; user-select: none; }
+  .hero .map-wide { display: none; }
+  .hero-in {
+    position: relative; max-width: 620px; margin: 0 auto; padding: 34px 22px 0;
+    display: grid; grid-template-areas: "copy" "stage" "cta";
   }
+  /* 文字照舊版排法（柏呈 12-04：喜歡舊版的文字排版）：置中、名字當主角 */
+  .hero .copy { grid-area: copy; position: relative; z-index: 2; text-align: center; }
+  .hero .logo { width: 220px; max-width: 64%; height: auto; display: block; margin: 0 auto 28px; }
   .hero h1 { font-family: "Noto Serif TC", serif; font-size: 34px; font-weight: 700; letter-spacing: .12em; line-height: 1.3; }
   .hero .role { color: var(--gold-deep); font-size: 16px; margin-top: 6px; letter-spacing: .04em; }
-  .hero .lead { font-size: 18px; margin: 22px auto 0; max-width: 30em; }
-  .areas { margin-top: 16px; color: var(--gold-deep); font-size: 16px; font-weight: 500; letter-spacing: .12em; }
+  .hero .lead { font-size: 18px; margin: 20px auto 0; max-width: 30em; }
+  .areas { margin-top: 14px; color: var(--gold-deep); font-size: 16px; font-weight: 500; letter-spacing: .12em; }
+  /* 人像站在街廓上 */
+  /* 手機：人像縮小靠左（柏呈 12-04 選；不放正中間），街廓只在人像四周、字的地方保持乾淨；金色那塊在頭的右邊 */
+  .stage { grid-area: stage; position: relative; height: 270px; margin: 16px -22px 0; }
+  .stage .mmap { position: absolute; left: 50%; bottom: 0; width: 960px; height: 640px; transform: translateX(-50%); pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 52%, #000 68%); mask-image: linear-gradient(180deg, transparent 0%, transparent 52%, #000 68%); }
+  .stage .mmap img { display: block; width: 100%; height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 29%, #000 38%, #000 64%, transparent 71%); mask-image: linear-gradient(90deg, transparent 29%, #000 38%, #000 64%, transparent 71%); }
+  /* 人像要清晰（柏呈 12-04：「不要淡化、要清晰」）：不淡出、不加任何濾鏡（濾鏡會讓瀏覽器用低解析度畫整張臉）；
+     assets/person.png 是 1156 寬的清晰版（原圖 578 放大兩倍＋輕微銳化），Retina 螢幕才不會糊 */
+  .person { position: absolute; bottom: 0; left: -40px; height: 250px; width: auto; z-index: 1; }
 
-  .cta { display: grid; gap: 12px; margin-top: 28px; }
+  .cta { grid-area: cta; display: grid; gap: 12px; margin: 0 -22px; padding: 20px 22px 26px; background: var(--mist); border-top: 1px solid var(--rule); position: relative; z-index: 2; }
   .btn {
     display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 20px;
     border-radius: 999px; font-size: 18px; font-weight: 700; text-decoration: none; letter-spacing: .03em;
@@ -130,11 +144,34 @@
   /* 開頭的 LINE 按鈕還看得到時，先藏起來，避免同一個畫面出現兩顆 */
   .float.hide { opacity: 0; pointer-events: none; transform: translate(-50%, 12px); }
   @media (min-width: 720px) {
-    .hero { padding: 56px 0 60px; }
-    .hero h1 { font-size: 40px; }
     .cta { grid-template-columns: 1fr 1fr; }
     .float { display: none; }
     footer { padding-bottom: 40px; }
+  }
+  /* 電腦：左字右人，街廓從右邊淡入（跟比房網電腦版橫幅同一區、同一塊金色地） */
+  @media (min-width: 960px) {
+    .hero-in {
+      max-width: 1180px; padding: 0 560px 0 40px; min-height: 600px;
+      grid-template-areas: "copy" "cta"; align-content: center;
+    }
+    .hero .copy { padding-top: 64px; }
+    .hero .logo { width: 260px; margin-bottom: 34px; }
+    .hero h1 { font-size: 42px; }
+    .hero .role { font-size: 17px; }
+    .hero .lead { font-size: 19px; margin-top: 24px; }
+    .areas { font-size: 17px; }
+    .cta { margin: 32px auto 64px; padding: 0; border: 0; background: none; width: 100%; max-width: 520px; }
+    .stage { position: absolute; top: 0; bottom: 0; right: 40px; width: 500px; height: auto; margin: 0; }
+    .stage .mmap { display: none; }
+    .hero .map-wide { display: block; right: 0; bottom: 0; height: 100%; width: auto;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 32%, #000 56%); mask-image: linear-gradient(90deg, transparent 0%, transparent 32%, #000 56%); }
+    .person { left: auto; right: -10px; height: 560px; }
+  }
+  /* 小筆電（960～1199）：人像縮一點，讓左邊的字和兩顆按鈕排得下 */
+  @media (min-width: 960px) and (max-width: 1199px) {
+    .hero-in { padding-right: 470px; }
+    .stage { width: 420px; }
+    .person { height: 480px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -142,13 +179,19 @@
 <body>
 
 <header class="hero">
-  <div class="wrap">
-    <img class="logo" src="assets/logo-gold.png" alt="房地產先生 MR. REAL ESTATE" width="900" height="159">
-    <img class="photo" src="assets/profile.jpg" alt="潘柏呈" width="578" height="578">
-    <h1>潘柏呈</h1>
-    <p class="role">房地產先生｜台慶不動產 大園大江加盟店</p>
-    <p class="lead">徵收配地、買房買地，<br>先幫你算清楚，再陪你辦到好。</p>
-    <p class="areas">專營大桃園・航空城</p>
+  <img class="map map-wide" src="assets/blocks-wide.svg" alt="" width="1240" height="610">
+  <div class="hero-in">
+    <div class="copy">
+      <img class="logo" src="assets/logo-gold.png" alt="房地產先生 MR. REAL ESTATE" width="900" height="159">
+      <h1>潘柏呈</h1>
+      <p class="role">房地產先生｜台慶不動產 大園大江加盟店</p>
+      <p class="lead">徵收配地、買房買地，<br>先幫你算清楚，再陪你辦到好。</p>
+      <p class="areas">專營大桃園・航空城</p>
+    </div>
+    <div class="stage">
+      <div class="mmap" aria-hidden="true"><img src="assets/blocks-m.svg" alt="" width="960" height="640"></div>
+      <img class="person" src="assets/person.png" alt="潘柏呈" width="1156" height="1156">
+    </div>
     <div class="cta">
       <a class="btn btn-line" href="https://line.me/ti/p/~elvispan" target="_blank" rel="noopener">加 LINE 直接問</a>
       <a class="btn btn-tel" href="tel:0919028883">打電話 0919-028-883</a>
@@ -233,7 +276,7 @@
 不動產經紀人名稱：郭恩齊(89)桃縣字第00154號<br>
 不動產營業員證號：(103)登字第274310號
 <!--DISCLOSURE:END--></div>
-    <p class="copy">© 2026 房地產先生 潘柏呈</p>
+    <p class="copy">開頭街廓圖依桃園市政府都市計畫使用分區資料繪製，僅供示意<br>© 2026 房地產先生 潘柏呈</p>
   </div>
 </footer>
 
