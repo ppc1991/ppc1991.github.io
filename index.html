@@ -145,6 +145,7 @@
   .float.hide { opacity: 0; pointer-events: none; transform: translate(-50%, 12px); }
   @media (min-width: 720px) {
     .cta { grid-template-columns: 1fr 1fr; }
+    .cta .btn-line { order: -1; }
     .float { display: none; }
     footer { padding-bottom: 40px; }
   }
@@ -193,8 +194,9 @@
       <img class="person" src="assets/person.png" alt="潘柏呈" width="1156" height="1156">
     </div>
     <div class="cta">
-      <a class="btn btn-line" href="https://line.me/ti/p/~elvispan" target="_blank" rel="noopener">加 LINE 直接問</a>
+      <!-- 手機：打電話在上、加 LINE 在下（柏呈 12-04）；電腦、平板並排時用 order 把 LINE 放回左邊 -->
       <a class="btn btn-tel" href="tel:0919028883">打電話 0919-028-883</a>
+      <a class="btn btn-line" href="https://line.me/ti/p/~elvispan" target="_blank" rel="noopener">加 LINE 直接問</a>
     </div>
   </div>
 </header>
